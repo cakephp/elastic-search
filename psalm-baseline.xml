@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="7.45.2@50371b8af98feded6fade1a1be5d6f9e7f89db8c">
+  <file src="src/Association/Embedded.php">
+    <RedundantPropertyInitializationCheck>
+      <code><![CDATA[isset($this->entityClass)]]></code>
+      <code><![CDATA[isset($this->indexClass)]]></code>
+      <code><![CDATA[isset($this->property)]]></code>
+    </RedundantPropertyInitializationCheck>
+  </file>
+  <file src="src/Datasource/Connection.php">
+    <RedundantPropertyInitializationCheck>
+      <code><![CDATA[isset($this->_esLogger)]]></code>
+      <code><![CDATA[isset($this->_logger)]]></code>
+      <code><![CDATA[isset($this->cacher)]]></code>
+    </RedundantPropertyInitializationCheck>
+  </file>
+  <file src="src/Datasource/IndexLocator.php">
+    <MissingTemplateParam>
+      <code><![CDATA[IndexLocator]]></code>
+    </MissingTemplateParam>
+  </file>
+  <file src="src/Datasource/Log/ElasticLogger.php">
+    <PossiblyUnusedParam>
+      <code><![CDATA[$message]]></code>
+    </PossiblyUnusedParam>
+  </file>
+  <file src="src/Document.php">
+    <RedundantPropertyInitializationCheck>
+      <code><![CDATA[isset($this->_result)]]></code>
+      <code><![CDATA[isset($this->_result)]]></code>
+      <code><![CDATA[isset($this->_result)]]></code>
+      <code><![CDATA[isset($this->_result)]]></code>
+    </RedundantPropertyInitializationCheck>
+  </file>
+  <file src="src/Index.php">
+    <NoInterfaceProperties>
+      <code><![CDATA[$entity->version]]></code>
+    </NoInterfaceProperties>
+    <PossiblyUnusedParam>
+      <code><![CDATA[$config]]></code>
+      <code><![CDATA[$options]]></code>
+    </PossiblyUnusedParam>
+    <RedundantPropertyInitializationCheck>
+      <code><![CDATA[isset($this->_documentClass)]]></code>
+      <code><![CDATA[isset($this->_name)]]></code>
+      <code><![CDATA[isset($this->_registryAlias)]]></code>
+      <code><![CDATA[isset($this->schema)]]></code>
+    </RedundantPropertyInitializationCheck>
+  </file>
+  <file src="src/Marshaller.php">
+    <PossiblyInvalidArgument>
+      <code><![CDATA[$data[$property]]]></code>
+    </PossiblyInvalidArgument>
+    <RedundantCondition>
+      <code><![CDATA[isset($data[$badKey]) && $entity instanceof InvalidPropertyInterface]]></code>
+    </RedundantCondition>
+  </file>
+  <file src="src/Query.php">
+    <InvalidReturnStatement>
+      <code><![CDATA[$this->all()]]></code>
+    </InvalidReturnStatement>
+    <InvalidReturnType>
+      <code><![CDATA[Traversable]]></code>
+    </InvalidReturnType>
+    <LessSpecificImplementedReturnType>
+      <code><![CDATA[\Cake\Datasource\ResultSetInterface]]></code>
+    </LessSpecificImplementedReturnType>
+    <LessSpecificReturnStatement>
+      <code><![CDATA[$this->_repository->callFinder($finder, $this, ...$args)]]></code>
+    </LessSpecificReturnStatement>
+    <PossiblyUnusedParam>
+      <code><![CDATA[$types]]></code>
+    </PossiblyUnusedParam>
+  </file>
+  <file src="src/QueryBuilder.php">
+    <PossiblyInvalidArgument>
+      <code><![CDATA[$value]]></code>
+      <code><![CDATA[$value]]></code>
+      <code><![CDATA[$value]]></code>
+      <code><![CDATA[$value]]></code>
+    </PossiblyInvalidArgument>
+    <RedundantCondition>
+      <code><![CDATA[$parsed instanceof AbstractQuery]]></code>
+      <code><![CDATA[$parsed instanceof AbstractQuery]]></code>
+      <code><![CDATA[$parsed instanceof AbstractQuery]]></code>
+    </RedundantCondition>
+  </file>
+  <file src="src/ResultSet.php">
+    <MissingTemplateParam>
+      <code><![CDATA[CollectionTrait]]></code>
+      <code><![CDATA[ResultSetInterface]]></code>
+    </MissingTemplateParam>
+  </file>
+  <file src="src/TestSuite/Fixture/DeleteQueryStrategy.php">
+    <UnnecessaryVarAnnotation>
+      <code><![CDATA[\Cake\ElasticSearch\Datasource\Connection]]></code>
+    </UnnecessaryVarAnnotation>
+  </file>
+  <file src="src/TestSuite/TestFixture.php">
+    <PossiblyUnusedParam>
+      <code><![CDATA[$db]]></code>
+      <code><![CDATA[$db]]></code>
+    </PossiblyUnusedParam>
+  </file>
+  <file src="src/View/Form/DocumentContext.php">
+    <InvalidArgument>
+      <code><![CDATA[$this->_context['entity']]]></code>
+    </InvalidArgument>
+    <InvalidReturnStatement>
+      <code><![CDATA[$entity]]></code>
+    </InvalidReturnStatement>
+  </file>
+</files>
