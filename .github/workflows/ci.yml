@@ -18,10 +18,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ['8.1', '8.2', '8.3', '8.4', '8.5']
+        php-version: ['8.2', '8.3', '8.4', '8.5']
         prefer-lowest: ['']
         include:
-          - php-version: '8.1'
+          - php-version: '8.2'
             prefer-lowest: 'prefer-lowest'
 
     services:
@@ -93,53 +93,5 @@ jobs:
         token: ${{ secrets.CODECOV_TOKEN }}
 
   cs-stan:
-    name: Coding Standard & Static Analysis
-    runs-on: ubuntu-latest
-
-    services:
-      elasticsearch:
-        image: elasticsearch:9.1.5
-        env:
-          discovery.type: single-node
-          xpack.security.enabled: false
-          ES_JAVA_OPTS: -Xms512m -Xmx512m
-        ports:
-          - 9200:9200
-        options: >-
-          --health-cmd "curl -f http://localhost:9200/_cluster/health || exit 1"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-
-    steps:
-    - uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-
-    - name: Setup PHP
-      uses: shivammathur/setup-php@v2
-      with:
-        php-version: '8.4'
-        extensions: mbstring, intl, apcu
-        tools: cs2pr
-        coverage: none
-
-    - name: Composer install
-      uses: ramsey/composer-install@v2
-
-    - name: Setup PHPStan
-      run: composer phpstan-setup
-
-    - name: Setup Rector
-      run: composer rector-setup
-
-    - name: Run PHP CodeSniffer
-      run: vendor/bin/phpcs --report=checkstyle src/ tests/ | cs2pr
-
-    - name: Run phpstan
-      if: always()
-      run: composer phpstan -- --error-format=github
-
-    - name: Run rector
-      if: always()
-      run: composer rector-check
+    uses: cakephp/.github/.github/workflows/cs-stan.yml@5.x
+    secrets: inherit

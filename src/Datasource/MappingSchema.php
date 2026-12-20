@@ -65,12 +65,8 @@ class MappingSchema
      */
     public function field(string $name): ?array
     {
-        if (strpos($name, '.') === false) {
-            if (isset($this->data[$name])) {
-                return $this->data[$name];
-            }
-
-            return null;
+        if (!str_contains($name, '.')) {
+            return $this->data[$name] ?? null;
         }
 
         $parts = explode('.', $name);

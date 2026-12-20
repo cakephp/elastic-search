@@ -723,11 +723,11 @@ class QueryTest extends TestCase
         $index = new Index();
         $query = new Query($index);
 
-        $mapper = function ($doc, $key, $mapReduce) {
+        $mapper = function ($doc, $key, $mapReduce): void {
             $mapReduce->emitIntermediate($doc['category'], $key);
         };
 
-        $reducer = function ($bucket, $name, $reducer) {
+        $reducer = function ($bucket, $name, $reducer): void {
             $reducer->emit($bucket);
         };
 
@@ -951,7 +951,7 @@ class QueryTest extends TestCase
         $this->assertInstanceOf(ElasticaQuery::class, $compiled);
 
         // Test with closure
-        $query->orderBy(function ($order) {
+        $query->orderBy(function ($order): array {
             return ['_score' => ['order' => 'desc']];
         });
         $this->assertInstanceOf(Query::class, $query);
@@ -1164,10 +1164,10 @@ class QueryTest extends TestCase
         $this->assertEmpty($reducers);
 
         // Add a map reducer
-        $mapper = function ($doc, $key, $emit) {
+        $mapper = function ($doc, $key, $emit): void {
             $emit($doc['category'], 1);
         };
-        $reducer = function ($category, $values, $emit) {
+        $reducer = function ($category, $values, $emit): void {
             $emit($category, array_sum($values));
         };
 
@@ -1209,13 +1209,13 @@ class QueryTest extends TestCase
         $query = new Query($index);
 
         // Add first formatter
-        $formatter1 = function ($results) {
+        $formatter1 = function ($results): string {
             return 'formatter1';
         };
         $query->formatResults($formatter1);
 
         // Add second formatter with overwrite
-        $formatter2 = function ($results) {
+        $formatter2 = function ($results): string {
             return 'formatter2';
         };
         $query->formatResults($formatter2, Query::OVERWRITE);
@@ -1233,13 +1233,13 @@ class QueryTest extends TestCase
         $query = new Query($index);
 
         // Add first map reducer
-        $mapper1 = function ($doc, $key, $emit) {
+        $mapper1 = function ($doc, $key, $emit): void {
             $emit('test1', 1);
         };
         $query->mapReduce($mapper1);
 
         // Add second with overwrite
-        $mapper2 = function ($doc, $key, $emit) {
+        $mapper2 = function ($doc, $key, $emit): void {
             $emit('test2', 1);
         };
         $query->mapReduce($mapper2, null, true);
@@ -1257,7 +1257,7 @@ class QueryTest extends TestCase
         $query = new Query($index);
 
         // Test with closure key
-        $keyGenerator = function ($q) {
+        $keyGenerator = function ($q): string {
             return 'dynamic_key';
         };
         $result = $query->cache($keyGenerator);
@@ -1385,7 +1385,7 @@ class QueryTest extends TestCase
         $index = new Index();
         $query = new Query($index);
 
-        $keyGenerator = function ($q) {
+        $keyGenerator = function ($q): string {
             return 'generated_key_' . md5(serialize($q->clause('select')));
         };
 
@@ -1450,17 +1450,17 @@ class QueryTest extends TestCase
         $index = new Index();
         $query = new Query($index);
 
-        $mapper1 = function ($key, $value, $mapReduce) {
+        $mapper1 = function ($key, $value, $mapReduce): void {
             $mapReduce->emitIntermediate($value, 'first');
         };
-        $reducer1 = function ($key, $values, $mapReduce) {
+        $reducer1 = function ($key, $values, $mapReduce): void {
             $mapReduce->emit($key, count($values));
         };
 
-        $mapper2 = function ($key, $value, $mapReduce) {
+        $mapper2 = function ($key, $value, $mapReduce): void {
             $mapReduce->emitIntermediate($value, 'second');
         };
-        $reducer2 = function ($key, $values, $mapReduce) {
+        $reducer2 = function ($key, $values, $mapReduce): void {
             $mapReduce->emit($key, array_sum($values));
         };
 
@@ -1536,7 +1536,7 @@ class QueryTest extends TestCase
         try {
             $query->setRepository($repository);
             $this->fail('Expected exception was not thrown');
-        } catch (TypeError | AssertionError $e) {
+        } catch (TypeError | AssertionError) {
             // Either TypeError or AssertionError is acceptable
             $this->assertTrue(true);
         }
@@ -1569,7 +1569,7 @@ class QueryTest extends TestCase
         $index = new Index();
         $query = new Query($index);
 
-        $orderClosure = function () {
+        $orderClosure = function (): array {
             return ['title' => 'asc', 'created' => 'desc'];
         };
 

@@ -23,7 +23,6 @@ use Cake\Datasource\FactoryLocator;
 use Cake\ElasticSearch\Datasource\IndexLocator;
 use Cake\ElasticSearch\View\Form\DocumentContext;
 use Cake\Event\EventManager;
-use Traversable;
 
 /**
  * Elasticsearch plugin
@@ -44,7 +43,7 @@ class ElasticSearchPlugin extends BasePlugin
             $view = $event->getSubject();
             $view->Form->addContextProvider('elastic', function ($request, array $data) {
                 $first = null;
-                if (is_array($data['entity']) || $data['entity'] instanceof Traversable) {
+                if (is_iterable($data['entity'])) {
                     $first = (new Collection($data['entity']))->first();
                 }
 

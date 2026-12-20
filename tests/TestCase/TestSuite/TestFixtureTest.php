@@ -39,7 +39,7 @@ class TestFixtureTest extends TestCase
     /**
      * Setup method
      */
-    public function setUp(): void
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -475,7 +475,7 @@ class TestFixtureTest extends TestCase
         try {
             $fixture->create($connection);
             $this->fail('Expected exception was not thrown');
-        } catch (Error | AssertionError $e) {
+        } catch (Error | AssertionError) {
             // Either Error or AssertionError is acceptable
             $this->assertTrue(true);
         }
@@ -502,7 +502,7 @@ class TestFixtureTest extends TestCase
         try {
             $fixture->insert($connection);
             $this->fail('Expected exception was not thrown');
-        } catch (Error | AssertionError $e) {
+        } catch (Error | AssertionError) {
             // Either Error or AssertionError is acceptable
             $this->assertTrue(true);
         }
@@ -525,7 +525,7 @@ class TestFixtureTest extends TestCase
         try {
             $fixture->drop($connection);
             $this->fail('Expected exception was not thrown');
-        } catch (Error | AssertionError $e) {
+        } catch (Error | AssertionError) {
             // Either Error or AssertionError is acceptable
             $this->assertTrue(true);
         }
@@ -548,7 +548,7 @@ class TestFixtureTest extends TestCase
         try {
             $fixture->truncate($connection);
             $this->fail('Expected exception was not thrown');
-        } catch (Error | AssertionError $e) {
+        } catch (Error | AssertionError) {
             // Either Error or AssertionError is acceptable
             $this->assertTrue(true);
         }

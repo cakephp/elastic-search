@@ -126,7 +126,7 @@ class IndexTest extends TestCase
     public function testSetEntityClassInApp(): void
     {
         $class = $this->getMockBuilder(Document::class)->getMock();
-        class_alias(get_class($class), 'TestApp\Model\Document\TestUser');
+        class_alias($class::class, 'TestApp\Model\Document\TestUser');
 
         $index = new Index();
         $index->setEntityClass('TestUser');
@@ -143,7 +143,7 @@ class IndexTest extends TestCase
     public function testsetEntityClassInPlugin(): void
     {
         $class = $this->getMockBuilder(Document::class)->getMock();
-        class_alias(get_class($class), 'MyPlugin\Model\Document\SuperUser');
+        class_alias($class::class, 'MyPlugin\Model\Document\SuperUser');
 
         $index = new Index();
         $this->assertSame($index, $index->setEntityClass('MyPlugin.SuperUser'));
@@ -173,7 +173,7 @@ class IndexTest extends TestCase
     public function testSetInvalidDocumentClassButWithEntity(): void
     {
         $class = $this->getMockBuilder(Entity::class)->getMock();
-        class_alias(get_class($class), 'TestApp\Model\Entity\Doge');
+        class_alias($class::class, 'TestApp\Model\Entity\Doge');
 
         $index = new Index();
 
