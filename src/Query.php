@@ -839,9 +839,7 @@ class Query implements IteratorAggregate, QueryInterface
             $this->_elasticQuery->setTrackTotalHits($this->_queryParts['trackTotalHits']);
         }
 
-        if (!isset($this->_queryParts['query'])) {
-            $this->_queryParts['query'] = new ElasticaQuery\BoolQuery();
-        }
+        $this->_queryParts['query'] ??= new ElasticaQuery\BoolQuery();
 
         /** @var \Elastica\Query\AbstractQuery $query */
         $query = clone $this->_queryParts['query'];

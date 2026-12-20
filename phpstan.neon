@@ -3,7 +3,7 @@ parameters:
     paths:
         - src/
     bootstrapFiles:
-        - tests/bootstrap.php
+        - vendor/autoload.php
     ignoreErrors:
         - identifier: missingType.iterableValue
         - identifier: missingType.generics

@@ -190,13 +190,13 @@ abstract class Embedded
     {
         if ($className instanceof Index) {
             $this->index = $className;
-            $this->indexClass = get_class($className);
+            $this->indexClass = $className::class;
         } elseif (is_string($className)) {
             $class = App::className($className, 'Model/Index');
             if (
                 $class !== null &&
                 $this->index instanceof Index &&
-                get_class($this->index) !== $class
+                $this->index::class !== $class
             ) {
                 throw new InvalidArgumentException(sprintf(
                     "The class name `%s` doesn't match the target index class name of `%s`.",

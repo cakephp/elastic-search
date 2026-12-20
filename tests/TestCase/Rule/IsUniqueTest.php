@@ -47,7 +47,6 @@ class IsUniqueTest extends TestCase
         // Use reflection to verify fields were stored correctly
         $reflection = new ReflectionClass($rule);
         $fieldsProperty = $reflection->getProperty('_fields');
-        $fieldsProperty->setAccessible(true);
 
         $storedFields = $fieldsProperty->getValue($rule);
 
@@ -63,7 +62,6 @@ class IsUniqueTest extends TestCase
 
         $reflection = new ReflectionClass($rule);
         $fieldsProperty = $reflection->getProperty('_fields');
-        $fieldsProperty->setAccessible(true);
 
         $storedFields = $fieldsProperty->getValue($rule);
 
@@ -81,7 +79,6 @@ class IsUniqueTest extends TestCase
 
         $reflection = new ReflectionClass($rule);
         $fieldsProperty = $reflection->getProperty('_fields');
-        $fieldsProperty->setAccessible(true);
 
         $storedFields = $fieldsProperty->getValue($rule);
 

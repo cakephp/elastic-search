@@ -9,6 +9,7 @@ use Cake\ElasticSearch\Document;
 use Cake\ElasticSearch\Index;
 use Cake\ElasticSearch\Rule\IsUnique;
 use Cake\ElasticSearch\TestSuite\TestCase;
+use PHPUnit\Framework\Attributes\Group;
 
 class RulesCheckerTest extends TestCase
 {
@@ -32,9 +33,8 @@ class RulesCheckerTest extends TestCase
 
     /**
      * Tests the isUnique domain rule
-     *
-     * @group save
      */
+    #[Group('save')]
     public function testIsUniqueDomainRule(): void
     {
         $document = new Document(
@@ -59,9 +59,8 @@ class RulesCheckerTest extends TestCase
 
     /**
      * Test unique rule on existing document
-     *
-     * @group save
      */
+    #[Group('save')]
     public function testIsUniqueExisting(): void
     {
         $document = $this->index->get(1);
@@ -74,9 +73,8 @@ class RulesCheckerTest extends TestCase
 
     /**
      * Test unique rule on existing document
-     *
-     * @group save
      */
+    #[Group('save')]
     public function testIsUniqueWithNullValue(): void
     {
         $document = $this->index->get(1);

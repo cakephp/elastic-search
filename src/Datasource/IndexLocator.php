@@ -95,7 +95,7 @@ class IndexLocator extends AbstractLocator
         if ($className) {
             $options['className'] = $className;
         } elseif ($this->allowFallbackClass) {
-            if (!isset($options['name']) && strpos($options['className'] ?? $alias, '\\') === false) {
+            if (!isset($options['name']) && !str_contains($options['className'] ?? $alias, '\\')) {
                 [, $name] = pluginSplit($options['className'] ?? $alias);
                 $options['name'] = Inflector::underscore($name);
             }

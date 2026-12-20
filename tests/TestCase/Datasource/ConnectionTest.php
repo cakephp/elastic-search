@@ -168,7 +168,7 @@ class ConnectionTest extends TestCase
         $connection = new Connection($this->getTestConfig());
 
         $called = false;
-        $result = $connection->disableConstraints(function ($conn) use (&$called, $connection) {
+        $result = $connection->disableConstraints(function ($conn) use (&$called, $connection): string {
             $called = true;
             $this->assertSame($connection, $conn);
 

@@ -198,7 +198,7 @@ class EmbeddedTest extends TestCase
         $result = $embedded->setIndexClass($index);
 
         $this->assertSame($embedded, $result); // Test fluent interface
-        $this->assertSame(get_class($index), $embedded->getIndexClass());
+        $this->assertSame($index::class, $embedded->getIndexClass());
     }
 
     /**

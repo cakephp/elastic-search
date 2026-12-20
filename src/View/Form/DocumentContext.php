@@ -92,7 +92,7 @@ class DocumentContext implements ContextInterface
         $index = $this->_context['index'];
         $entity = $this->_context['entity'];
         if (empty($index)) {
-            if (is_array($entity) || $entity instanceof Traversable) {
+            if (is_iterable($entity)) {
                 $entity = (new Collection($entity))->first();
             }
 
@@ -103,7 +103,7 @@ class DocumentContext implements ContextInterface
             }
 
             if (!$index && $isDocument) {
-                [, $entityClass] = namespaceSplit(get_class($entity));
+                [, $entityClass] = namespaceSplit($entity::class);
                 $index = Inflector::pluralize($entityClass);
             }
         }
@@ -118,10 +118,7 @@ class DocumentContext implements ContextInterface
             );
         }
 
-        $this->_isCollection = (
-            is_array($entity) ||
-            $entity instanceof Traversable
-        );
+        $this->_isCollection = is_iterable($entity);
         assert($index instanceof Index);
         $this->_rootName = $index->getName();
         $this->_context['index'] = $index;
@@ -151,7 +148,7 @@ class DocumentContext implements ContextInterface
     public function isCreate(): bool
     {
         $entity = $this->_context['entity'];
-        if (is_array($entity) || $entity instanceof Traversable) {
+        if (is_iterable($entity)) {
             $entity = (new Collection($entity))->first();
         }
 
@@ -225,8 +222,7 @@ class DocumentContext implements ContextInterface
             }
 
             $isTraversable = (
-                is_array($next) ||
-                $next instanceof Traversable ||
+                is_iterable($next) ||
                 $next instanceof Document
             );
 

@@ -32,7 +32,6 @@ use Cake\Event\EventDispatcherInterface;
 use Cake\Event\EventDispatcherTrait;
 use Cake\Event\EventListenerInterface;
 use Cake\Event\EventManager;
-use Cake\Event\EventManagerInterface;
 use Cake\Utility\Inflector;
 use Cake\Validation\ValidatorAwareTrait;
 use Closure;
@@ -48,14 +47,9 @@ use function Cake\Core\namespaceSplit;
  *
  * A index in elastic search is approximately equivalent to a table or collection
  * in a relational datastore. This ODM maps each index to a class.
- *
- * @implements \Cake\Event\EventDispatcherInterface<\Cake\ORM\Table>
  */
 class Index implements RepositoryInterface, EventListenerInterface, EventDispatcherInterface
 {
-    /**
-     * @use \Cake\Event\EventDispatcherTrait<\Cake\ElasticSearch\Index>
-     */
     use EventDispatcherTrait;
     use RulesAwareTrait;
     use ValidatorAwareTrait;
@@ -148,9 +142,7 @@ class Index implements RepositoryInterface, EventListenerInterface, EventDispatc
 
         $this->_eventManager = $eventManager ?: new EventManager();
         $this->initialize($config);
-        if ($this->_eventManager instanceof EventManagerInterface) {
-            $this->_eventManager->on($this);
-        }
+        $this->_eventManager->on($this);
 
         $this->dispatchEvent('Model.initialize');
     }
@@ -551,7 +543,7 @@ class Index implements RepositoryInterface, EventListenerInterface, EventDispatc
             if (!$entity instanceof EntityInterface) {
                 throw new RuntimeException(sprintf(
                     'Invalid items in the list. Found `%s` but expected `%s`',
-                    is_object($entity) ? get_class($entity) : gettype($entity),
+                    get_debug_type($entity),
                     EntityInterface::class,
                 ));
             }
@@ -593,8 +585,8 @@ class Index implements RepositoryInterface, EventListenerInterface, EventDispatc
         $esIndex->addDocuments($documents, $requestParams);
 
         foreach ($documents as $key => $doc) {
-            $entities[$key]->id = $doc->getId();
-            $entities[$key]->_version = $doc->getVersion();
+            $entities[$key]->set('id', $doc->getId());
+            $entities[$key]->set('_version', $doc->getVersion());
             $entities[$key]->setNew(false);
             $entities[$key]->setSource($this->getRegistryAlias());
             $entities[$key]->clean();

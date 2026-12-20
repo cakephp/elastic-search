@@ -200,7 +200,7 @@ class MarshallerTest extends TestCase
             'body' => 'Elastic text',
             'user_id' => 1,
         ];
-        $this->index->getEventManager()->on('Model.beforeMarshal', function ($event, $data, $options) {
+        $this->index->getEventManager()->on('Model.beforeMarshal', function ($event, $data, $options): void {
             $data['title'] = 'Mutated';
         });
         $marshaller = new Marshaller($this->index);
@@ -527,7 +527,7 @@ class MarshallerTest extends TestCase
             'body' => 'Elastic text',
             'user_id' => 1,
         ];
-        $this->index->getEventManager()->on('Model.beforeMarshal', function ($event, $data, $options) {
+        $this->index->getEventManager()->on('Model.beforeMarshal', function ($event, $data, $options): void {
             $data['title'] = 'Mutated';
         });
         $marshaller = new Marshaller($this->index);
@@ -1045,7 +1045,7 @@ class MarshallerTest extends TestCase
             'title' => 'Testing',
             'body' => 'Elastic text',
         ];
-        $this->index->getEventManager()->on('Model.afterMarshal', function ($event, $entity, $data, $options) {
+        $this->index->getEventManager()->on('Model.afterMarshal', function ($event, $entity, $data, $options): void {
             $entity->title = 'Modified in afterMarshal';
         });
         $marshaller = new Marshaller($this->index);
@@ -1235,7 +1235,6 @@ class MarshallerTest extends TestCase
 
         $reflection = new ReflectionClass($marshaller);
         $method = $reflection->getMethod('fieldValue');
-        $method->setAccessible(true);
 
         $result = $method->invoke($marshaller, $entity, 'title');
         $this->assertSame('Test', $result);
@@ -1254,7 +1253,6 @@ class MarshallerTest extends TestCase
 
         $reflection = new ReflectionClass($marshaller);
         $method = $reflection->getMethod('fieldValue');
-        $method->setAccessible(true);
 
         $result = $method->invoke($marshaller, $entity, 'nonexistent');
         $this->assertNull($result, 'Should return null for missing fields');
@@ -1270,7 +1268,6 @@ class MarshallerTest extends TestCase
 
         $reflection = new ReflectionClass($marshaller);
         $method = $reflection->getMethod('fieldValue');
-        $method->setAccessible(true);
 
         $result = $method->invoke($marshaller, $entity, 'title');
         $this->assertNull($result);

@@ -265,7 +265,7 @@ class QueryBuilder
      */
     public function ids(array $ids = []): Ids
     {
-        return new Elastica\Query\Ids($ids);
+        return new Elastica\Query\Ids(array_values($ids));
     }
 
     /**
@@ -740,7 +740,7 @@ class QueryBuilder
             return $this->lte($field, $value);
         }
 
-        if (in_array($operator, ['in', 'not in'])) {
+        if (in_array($operator, ['in', 'not in'], true)) {
             $value = (array)$value;
         }
 

@@ -180,30 +180,27 @@ class Marshaller
             $existing->patch($data);
 
             return $existing;
-        } else {
-            if (!is_array($existing)) {
-                $existing = [];
-            }
-
-            foreach ($existing as $i => $row) {
-                if (isset($data[$i])) {
-                    $row->patch($data[$i]);
-                }
-
-                unset($data[$i]);
-            }
-
-            foreach ($data as $row) {
-                if (is_array($row)) {
-                    $new = $index->newEmptyEntity();
-                    assert($new instanceof Document);
-                    $new->patch($row);
-                    $existing[] = $new;
-                }
-            }
-
-            return $existing;
         }
+        if (!is_array($existing)) {
+            $existing = [];
+        }
+        foreach ($existing as $i => $row) {
+            if (isset($data[$i])) {
+                $row->patch($data[$i]);
+            }
+
+            unset($data[$i]);
+        }
+        foreach ($data as $row) {
+            if (is_array($row)) {
+                $new = $index->newEmptyEntity();
+                assert($new instanceof Document);
+                $new->patch($row);
+                $existing[] = $new;
+            }
+        }
+
+        return $existing;
     }
 
     /**
